@@ -1,103 +1,71 @@
+//Create a function that gets all even numbers in a list
 #include <stdio.h>
-#include <string.h>
-#include <stdbool.h>
-#define MAX 5
+#include <stdlib.h>
+#define MAX 10
+/*
+    Extract Even Numbers -- three variants.
+    This time getEven2() (malloc + count) is the worked example.
+    Implement getEven1() (no malloc) and getEven3() (malloc + -1 sentinel).
+*/
+void getEven1(int a[], int size, int even[], int *even_n);
+int *getEven2(int list[], int list_n, int *even_n);
+int *getEven3(int list[]);
+void display(int a[], int n);
+void display2(int a[]);
 
-typedef char String[20];
-typedef struct {
-    String Fname;
-    String Lname;
-    String address;
-    String sex;
-    int age;
-} Person;
+int main()
+{
+    int list[] = {4, 5, 7, 8, -1};
+    int length = sizeof(list) / sizeof(int);
+    int numEven[MAX];
+    int listEven = 0;
 
-bool addPerson(Person list[], int *count, Person p);
-void displayAllPerson(Person list[], int count);
-int countFemale(Person list[], int count);
-void getNames(Person list[], int count, Person name[], int *name_Count, String city);
-void displayOnly(Person name[], int name_Count);
+    getEven1(list, length, numEven, &listEven);
+    display(numEven, listEven);
 
-int main() {
-    int numPerson = 0;
-    int nameCount = 0;
-    Person list[MAX];
-    Person name[MAX];
+    int *evenArr = getEven2(list, length, &listEven);
+    display(evenArr, listEven);
+    free(evenArr);
 
-    Person num1 = {"Orion", "Iggy", "Cebu", "M", 19};
-    Person num2 = {"Ava", "Evelynn", "Cebu", "F", 20};
-    Person num3 = {"Stacey", "Gwen", "Queens", "F", 20};
-    Person num4 = {"Parker", "Peter", "Queens", "M", 20};
-    Person num5 = {"Bee", "Bumble", "Cybertron", "M", 20};
-    Person num6 = {"Wane", "Bruce", "Gotham", "M", 20};
-
-    addPerson(list, &numPerson, num1);
-    addPerson(list, &numPerson, num2);
-    addPerson(list, &numPerson, num3);
-    addPerson(list, &numPerson, num4);
-    addPerson(list, &numPerson, num5);
-    addPerson(list, &numPerson, num6);
-
-    displayAllPerson(list, numPerson);
-
-    int numOfFem = countFemale(list, numPerson);
-    printf("Females: %d\n", numOfFem);
-
-    getNames(list, numPerson, name, &nameCount, "Cebu");
-    displayOnly(name, nameCount);
+    int *evenArr1 = getEven3(list);
+    display2(evenArr1);
+    free(evenArr1);
 
     return 0;
 }
-
-bool addPerson(Person list[], int *count, Person p) {
-    if (*count < MAX) 
-    {
-        list[*count] = p;
-        (*count)++;
-        return true;
-    }
-    return false;
-}
-
-void displayAllPerson(Person list[], int count) {
-    printf("\n|----------NAME-----------|-----ADDRESS-----|---SEX---|---AGE---|\n");
-    for (int i = 0; i < count; i++) 
-    {
-        printf("| %-11s %-11s | %-15s | %-7s | %-7d |\n", list[i].Fname, list[i].Lname, list[i].address, list[i].sex, list[i].age);
-    }
-    printf("\n");
-}
-
-int countFemale(Person list[], int count) {
-    int femCount = 0;
-    for (int i = 0; i < count; i++) 
-    {
-        if (strcmp(list[i].sex, "F") == 0) 
-        {
-            femCount++;
-        }
-    }
-    return femCount;
-}
-
-void getNames(Person list[], int count, Person name[], int *name_Count, String address) {
-    *name_Count = 0;
-    for (int i = 0; i < count; i++) 
-    {
-        if (strcmp(list[i].address, address) == 0) 
-        {
-            name[*name_Count] = list[i];
-            (*name_Count)++;
-        }
-    }
-}
-
-void displayOnly(Person name[], int name_Count)
+void getEven1(int a[], int size, int even[], int *even_n)
 {
-    printf("|----------NAME-----------|-----ADDRESS-----|---SEX---|---AGE---|\n");
-    for (int i = 0; i < name_Count; i++) 
-    {
-        printf("| %-11s %-11s | %-15s | %-7s | %-7d |\n", name[i].Fname, name[i].Lname, name[i].address, name[i].sex, name[i].age);
-    }
-    printf("\n");
+    // TODO: copy the even numbers of 'a' into 'even' and set *even_n to the count
+}
+
+/* done for you */
+int *getEven2(int list[], int list_n, int *even_n)
+{
+    *even_n = 0;
+    int *arr = malloc(sizeof(int) * list_n);
+    for (int i = 0; i < list_n; i++)
+        if (list[i] % 2 == 0)
+            arr[(*even_n)++] = list[i];
+    return arr;
+}
+
+int *getEven3(int list[])
+{
+    // TODO: count the evens (read 'list' until -1), malloc that many + 1,
+    //       copy the evens, append a -1 sentinel, return it
+    return NULL;
+}
+
+/* done for you */
+void display(int a[], int n)
+{
+    printf("Even elements:\n");
+    for (int i = 0; i < n; i++)
+        printf("%d \n", a[i]);
+}
+void display2(int a[])
+{
+    for (int i = 0; a[i] != -1; i++)
+        if (a[i] % 2 == 0)
+            printf("%d\n", a[i]);
 }

@@ -1,23 +1,27 @@
 #include <stdio.h>
 #define MAX 10
-
-int sumEven(int a[], int size); 
-int sumOdd(int a[], int size); 
-float avgOdd(int a[], int size); 
-float avgEven(int a[], int size); 
-int countEven(int a[], int size); 
-int countOdd(int a[], int size); 
-void displayEven(int a[], int size); 
-void displayOdd(int a[], int size); 
-void displayAll(int a[], int size); 
-void addElement(int a[], int *count, int val); 
+/*
+    Array manipulation.
+    The calculations and the display helpers are done. Implement addElement()
+    (append to the end) and addFirst() (insert at the front, shifting the rest).
+*/
+int sumEven(int a[], int size);
+int sumOdd(int a[], int size);
+float avgOdd(int a[], int size);
+float avgEven(int a[], int size);
+int countEven(int a[], int size);
+int countOdd(int a[], int size);
+void displayEven(int a[], int size);
+void displayOdd(int a[], int size);
+void displayAll(int a[], int size);
+void addElement(int a[], int *count, int val);
 void addFirst(int a[], int *count, int val);
 
 int main()
 {
-    int arr[MAX] = { 1, 2, 3, 4, 5};
+    int arr[MAX] = {1, 2, 3, 4, 5};
     int size = 5;
-     
+
     printf("Sum of Even: %d\n", sumEven(arr, size));
     printf("Sum of Odd: %d\n", sumOdd(arr, size));
     printf("Avg of Even: %.2f\n", avgEven(arr, size));
@@ -33,88 +37,66 @@ int main()
 
     return 0;
 }
+
+/* ===================== YOUR TURN ===================== */
+void addElement(int a[], int *count, int val)
+{
+    // TODO: put val at the end of the array and increase *count
+}
+void addFirst(int a[], int *count, int val)
+{
+    // TODO: shift every element right by one, put val at index 0, increase *count
+}
+
+/* ================= done for you ================= */
 int sumEven(int a[], int size)
 {
-    int sum = 0;
-
-    for (int i = 0; i < size; i++)
-    {
-        if (a[i] % 2 == 0) sum += a[i];
-    }
-
-    return sum;
-} 
+    int s = 0;
+    for (int i = 0; i < size; i++) if (a[i] % 2 == 0) s += a[i];
+    return s;
+}
 int sumOdd(int a[], int size)
 {
-    int odd = 0;
-
-    for (int i = 0; i < size; i++)
-    {
-        if (a[i] % 2 != 0) odd += a[i];
-    }
-
-    return odd;
-}
-float avgEven(int a[], int size)
-{
-    return sumEven(a, size)/countOdd(a, size);
-}
-float avgOdd(int a[], int size)
-{
-    return sumOdd(a, size)/countOdd(a, size);
+    int s = 0;
+    for (int i = 0; i < size; i++) if (a[i] % 2 != 0) s += a[i];
+    return s;
 }
 int countEven(int a[], int size)
 {
-    int count = 0;
-
-    for (int i = 0; i < size; i++)
-    {
-        if (a[i] % 2 == 0)
-        {
-            count++;
-        }
-    }
-
-    return count;
+    int c = 0;
+    for (int i = 0; i < size; i++) if (a[i] % 2 == 0) c++;
+    return c;
 }
 int countOdd(int a[], int size)
 {
-        int count = 0;
-
-    for (int i = 0; i < size; i++)
-    {
-        if (a[i] % 2 != 0)
-        {
-            count++;
-        }
-    }
-
-    return count;
+    int c = 0;
+    for (int i = 0; i < size; i++) if (a[i] % 2 != 0) c++;
+    return c;
+}
+float avgEven(int a[], int size)
+{
+    int c = countEven(a, size);
+    return (c > 0) ? ((float)sumEven(a, size) / c) : 0.0f;
+}
+float avgOdd(int a[], int size)
+{
+    int c = countOdd(a, size);
+    return (c > 0) ? ((float)sumOdd(a, size) / c) : 0.0f;
 }
 void displayEven(int a[], int size)
 {
     printf("Even Numbers {");
+    int first = 1;
     for (int i = 0; i < size; i++)
-    {
-        if (a[i] % 2 == 0)
-        {
-            printf("%d", a[i]);
-            if (i < countEven(a, size)) printf(", ");
-        }
-    }
+        if (a[i] % 2 == 0) { if (!first) printf(", "); printf("%d", a[i]); first = 0; }
     printf("}\n");
 }
 void displayOdd(int a[], int size)
 {
     printf("Odd Numbers {");
+    int first = 1;
     for (int i = 0; i < size; i++)
-    {
-        if (a[i] % 2 != 0)
-        {
-            printf("%d", a[i]);
-            if (i < countOdd(a, size)) printf(", ");
-        }
-    }
+        if (a[i] % 2 != 0) { if (!first) printf(", "); printf("%d", a[i]); first = 0; }
     printf("}\n");
 }
 void displayAll(int a[], int size)
@@ -126,22 +108,4 @@ void displayAll(int a[], int size)
         if (i < size - 1) printf(", ");
     }
     printf("}\n");
-}
-void addElement(int a[], int *count, int val)
-{
-    a[(*count)++] = val;
-}
-void addFirst(int a[], int *count, int val)
-{   
-    printf("\n");
-    for (int i = (*count) - 1; i >= 0; i--)
-    {
-        a[(*count)++] = a[i];
-        if (i == 0)
-        {
-            a[i] = val;
-        }
-    }
-    printf("\n");
-
 }

@@ -2,7 +2,11 @@
 #include <stdlib.h>
 #include <string.h>
 #define MAX 10
-
+/*
+    Extract Even Numbers -- three ways.
+    getEven1() (fills a caller-provided array, no malloc) is the worked example.
+    Implement getEven2() (malloc + count) and getEven3() (malloc + -1 sentinel).
+*/
 void getEven1(int [], int, int [], int *);
 int *getEven2(int [], int, int *);
 int *getEven3(int []);
@@ -16,7 +20,7 @@ int main(void)
     int even[MAX];
     int evenCtr;
 
-    int B[MAX]={1,2,3,4,5,6,7,8,-1,9};
+    int B[MAX] = {1, 2, 3, 4, 5, 6, 7, 8, -1, 9};
 
     getEven1(A, length, even, &evenCtr);
     printf("Output of getEven1:\n");
@@ -32,80 +36,41 @@ int main(void)
 
     return 0;
 }
+
+/* done for you */
 void getEven1(int A[], int length, int even[], int *evenCtr)
 {
     *evenCtr = 0;
-    int i;
-
-    if (length  < MAX)
-    {
-        for (i = 0; i < length; i++)
-        {
-            if (A[i] % 2 == 0)
-            {
-                even[(*evenCtr)++] = A[i];
-            }
-        }
-    }
-
+    for (int i = 0; i < length; i++)
+        if (A[i] % 2 == 0)
+            even[(*evenCtr)++] = A[i];
 }
+
 int *getEven2(int A[], int length, int *evenCtr)
 {
-    *evenCtr = 0;
-    int i;
-
-    if (length < MAX)
-    {
-        int *list = (int*)malloc(sizeof(int) * length);
-
-        for (i = 0; i < length; i++)
-        {
-            if (A[i] % 2 == 0)
-            {
-                list[(*evenCtr)++] = A[i];
-            }
-        }
-
-        return list;
-    }
-
-    return 0;
+    // TODO: malloc an array, copy the even values, set *evenCtr to the count, return it
+    return NULL;
 }
 int *getEven3(int A[])
 {
-    int *list = (int*)malloc(sizeof(int) * (MAX + 1));
-    int nDx = 0;
-    int i;
-
-    for (i = 0; i < MAX; i++)
-    {
-        if (A[i] % 2 == 1)
-        {
-            list[nDx++] = A[i];
-        }
-    }
-
-    list[nDx++] = -1;
-
-    return list;
+    // TODO: malloc an array, copy the even values (read A until you hit -1),
+    //       append a -1 sentinel, and return it
+    return NULL;
 }
+
+/* done for you */
 void displayA(int A[], int length)
 {
-    int i;
-
-    for (i = 0; i < length; i++)
+    for (int i = 0; i < length; i++)
     {
         printf("%d", A[i]);
         if (i < length - 1) printf(", ");
     }
-
     printf("\n");
 }
 void displayB(int A[])
 {
-    int i;
-
-    for (i = 0; A[i] != -1; i++)
+    for (int i = 0; A[i] != -1; i++)
     {
         printf("%d", A[i]);
         if (A[i + 1] != -1) printf(", ");

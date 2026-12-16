@@ -1,7 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <conio.h>
-
+/*
+    Bubble Sort
+    display() and pause() are done. Implement bubbleSort() so the array ends up
+    sorted in ascending order.
+*/
 void bubbleSort(int [], int);
 void display(int [], int);
 void pause();
@@ -21,33 +25,17 @@ int main(void)
 
     return 0;
 }
-
 void bubbleSort(int A[], int length)
 {
-    int i, j, swap;
-
-    for (i = 0; i < length - 1; i++)
-    {
-        for (j = 0; j < length - i - 1; j++)
-        {
-            if (A[j] > A[j + 1])
-            {
-                swap = A[j];
-                A[j] = A[j + 1];
-                A[j + 1] = swap;
-            }
-        }
-        printf("Iteration: %d\n", i + 1);
-        display(A, length);
-        pause();
-    }
+    // TODO: use two nested loops; if A[j] > A[j + 1], swap them
+    // (optional) call display(A, length); pause(); after each outer pass to watch it
 }
+
+/* already done for you */
 void display(int A[], int length)
 {
-    int i;
-    
     printf("Array List {");
-    for (i = 0; i < length; i++)
+    for (int i = 0; i < length; i++)
     {
         printf("%d", A[i]);
         if (i < length - 1) printf(", ");

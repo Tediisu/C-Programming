@@ -1,105 +1,82 @@
-//Create a function that would get all even number in list
 #include <stdio.h>
-#include <stdlib.h>
-#define MAX 10
+#include <string.h>
+#include <stdbool.h>
+#define MAX 5
+/*
+    People records.
+    displayAllPerson() and displayOnly() are done. Implement addPerson()
+    (append if there is room), countFemale(), and getNames() (collect everyone
+    whose address matches a given city).
+*/
+typedef char String[20];
+typedef struct {
+    String Fname;
+    String Lname;
+    String address;
+    String sex;
+    int age;
+} Person;
 
-void getEven1(int a[], int size, int even[], int *even_n); // do not need malloc
-int *getEven2(int list[], int list_n, int *even_n); // need maloc
-int *getEven3(int list[]); // need malloc
-void display(int a[], int n); // display getEven1 and getEven2
-void display2(int a[]); // display getEven3
+bool addPerson(Person list[], int *count, Person p);
+void displayAllPerson(Person list[], int count);
+int countFemale(Person list[], int count);
+void getNames(Person list[], int count, Person name[], int *name_Count, String city);
+void displayOnly(Person name[], int name_Count);
 
-int main()
-{
-    int list[] = {4, 5, 7, 8, -1}; 
-    int length = sizeof(list) / sizeof(int); // the size of the given array
-    int numEven[MAX]; // to store the even numbers found in the array
-    int listEven = 0; // to count the number of even numbers in the array
-    
-    getEven1(list, length, numEven, &listEven); // call function getEven1
-    display(numEven, listEven); 
+int main() {
+    int numPerson = 0;
+    int nameCount = 0;
+    Person list[MAX];
+    Person name[MAX];
 
-    int *evenArr = getEven2(list, length, &listEven); // call function getEven2, pointer is use to store the value we get in getEven2
-    display(evenArr, listEven);
-    free(evenArr);
+    Person num1 = {"Orion", "Iggy", "Cebu", "M", 19};
+    Person num2 = {"Ava", "Evelynn", "Cebu", "F", 20};
+    Person num3 = {"Stacey", "Gwen", "Queens", "F", 20};
+    Person num4 = {"Parker", "Peter", "Queens", "M", 20};
+    Person num5 = {"Bee", "Bumble", "Cybertron", "M", 20};
+    Person num6 = {"Wane", "Bruce", "Gotham", "M", 20};
 
-    int *evenArr1 = getEven3(list); 
-    display2(evenArr1);
-    free(evenArr1);
+    addPerson(list, &numPerson, num1);
+    addPerson(list, &numPerson, num2);
+    addPerson(list, &numPerson, num3);
+    addPerson(list, &numPerson, num4);
+    addPerson(list, &numPerson, num5);
+    addPerson(list, &numPerson, num6);
+
+    displayAllPerson(list, numPerson);
+
+    int numOfFem = countFemale(list, numPerson);
+    printf("Females: %d\n", numOfFem);
+
+    getNames(list, numPerson, name, &nameCount, "Cebu");
+    displayOnly(name, nameCount);
 
     return 0;
 }
-void getEven1(int a[], int size, int even[], int *even_n)
-{
-    for(int i = 0; i < size; i++){ // as long as "i" is lesser than the size, increment "i"
-        if(a[i] % 2 == 0){ // to check the array index if it is even
-            even[*even_n] = a[i]; // (*even_n) is set to 0, so the even[index] is 0 and a[i] value will store it in even[*even_n]
-            (*even_n)++; // if something is stored increment (*even_n)
-        }
-    }
+
+/* ===================== YOUR TURN ===================== */
+bool addPerson(Person list[], int *count, Person p) {
+    // TODO: if there is room (*count < MAX), store p, bump *count, return true; else false
+    return false;
 }
-int *getEven2(int list[], int list_n, int *even_n)
-{
-    int *arr = (int *) malloc((*even_n) * (sizeof(int)));
-    if(arr != NULL){
-        printf("Allocation successful\n");
-        int index = 0;
-        for(int i = 0; i < list_n; i++){
-            if(list[i] % 2 == 0){
-                arr[index] = list[i];
-                index++;
-            }
-        }
-        *even_n = index;
-        return arr;
-    } else{
-        printf("Allocation failed\n");
-        return NULL;
-    }
-    
+int countFemale(Person list[], int count) {
+    // TODO: return how many people have sex "F"
+    return 0;
 }
-int *getEven3(int list[])
-{
-    int count = 0;
-    for(int i = 0; list[i] != -1; i++){
-        if(list[i] % 2 == 0){
-            count++;
-        }
-    }
-    int *arr = (int *) malloc((count * sizeof(int)) + 1);
-    if(arr != NULL){
-        printf("Allocation successful\n");
-        int index = 0;
-        for(int i = 0; list[i] != -1; i++){
-            if(list[i] % 2 == 0){
-                arr[index] = list[i];
-                index++;
-            }
-        }
-        arr[index] = -1;
-        return arr;
-    } else{
-        printf("Allocation failed\n");
-        return NULL;
-    }
+void getNames(Person list[], int count, Person name[], int *name_Count, String city) {
+    // TODO: copy into name[] everyone whose address equals 'city', and set *name_Count
 }
-void display(int a[], int n)
-{
-    if (a != NULL) {
-        // Print the even elements
-        printf("Even elements:\n");
-        for (int i = 0; i < n; i++) {
-            printf("%d \n", a[i]);
-        }
-    }
+
+/* ================= done for you ================= */
+void displayAllPerson(Person list[], int count) {
+    printf("\n|----------NAME-----------|-----ADDRESS-----|---SEX---|---AGE---|\n");
+    for (int i = 0; i < count; i++)
+        printf("| %-11s %-11s | %-15s | %-7s | %-7d |\n", list[i].Fname, list[i].Lname, list[i].address, list[i].sex, list[i].age);
+    printf("\n");
 }
-void display2(int a[])
-{
-    if (a != NULL) {
-        for(int i = 0; a[i] != -1; i++){
-                if(a[i] % 2 == 0){
-                    printf("%d\n", a[i]);
-                }
-         }
-    }
+void displayOnly(Person name[], int name_Count) {
+    printf("|----------NAME-----------|-----ADDRESS-----|---SEX---|---AGE---|\n");
+    for (int i = 0; i < name_Count; i++)
+        printf("| %-11s %-11s | %-15s | %-7s | %-7d |\n", name[i].Fname, name[i].Lname, name[i].address, name[i].sex, name[i].age);
+    printf("\n");
 }

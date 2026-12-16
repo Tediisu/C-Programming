@@ -1,5 +1,8 @@
 #include <stdio.h>
-
+/*
+    Sum of Odd
+    This time getOdd() is done for you -- write the input loop getNumbers().
+*/
 void getNumbers(int [], int);
 int getOdd(int [], int);
 
@@ -22,25 +25,14 @@ int main()
 
 void getNumbers(int A[], int length)
 {
-    int i;
-
-    for (i = 0; i < length; i++)
-    {
-        scanf("%d", &A[i]);
-    }
+    // TODO: read 'length' integers from the user into A using a loop
 }
+
+/* already done for you */
 int getOdd(int A[], int length)
 {
     int sum = 0;
-    int i;
-
-    for (i = 0; i < length; i++)
-    {
-        if (A[i] % 2 != 0)
-        {
-            sum += A[i];
-        }
-    }
-
+    for (int i = 0; i < length; i++)
+        if (A[i] % 2 != 0) sum += A[i];
     return sum;
 }

@@ -2,7 +2,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
-
+/*
+    String functions on the word "Automobile".
+    reverse() and all the display helpers are done. Implement:
+      specVowel()      - replace lowercase vowels with 'a', uppercase vowels with 'A'
+      numofOccurences()- count how many times char c appears
+      charOcc()        - find the most frequent character and how many times it occurs
+*/
 char *specVowel(char *vowel, char *vowelCaps, char *word);
 int numofOccurences(char *word, char c);
 char *charOcc(char *word);
@@ -29,88 +35,40 @@ int main()
 
     return 0;
 }
+
+/* ===================== YOUR TURN ===================== */
 char *specVowel(char *vowel, char *vowelCaps, char *word)
 {
-    int length = strlen(word);
-    char *newWord = (char *) malloc(length * sizeof(char));
-    strcpy(newWord, word);
-
-    for (int i = 0; i < length; i++)
-    {
-        for (int j = 0; j < 5; j++)
-        {
-            if (newWord[i] == vowel[j])
-            {
-                newWord[i] = 'a';
-            } else if (word[i] == vowelCaps[j])
-            {
-                newWord[i] = 'A';
-            }
-        }
-    }
-    return newWord;
+    // TODO: copy 'word' into a new malloc'd string; replace each lowercase vowel
+    //       with 'a' and each uppercase vowel with 'A'; return it
+    return NULL;
 }
 int numofOccurences(char *word, char c)
 {
-    int length = strlen(word);
-    int count = 0;
-    for (int i = 0; i < length; i++)
-    {
-        if (word[i] == c) count++;
-    }
-    return count;
+    // TODO: return how many times c appears in word
+    return 0;
 }
 char *charOcc(char *word)
 {
-    char *newArr = (char *) malloc(2 * sizeof(char) + 1);
-    int counted = 0;
-
-    int char_count[256] = {0};
-
-    int max_count = 0;
-    char max_char;
-
-    for (int i = 0; i < strlen(word); i++) {
-        char_count[word[i]]++;
-        if (char_count[word[i]] > max_count) {
-            max_count = char_count[word[i]];
-            max_char = word[i];
-        }
-    }
-
-    newArr[0] = max_char;
-    newArr[1] = max_count + '0';
-
-    return newArr;
+    // TODO: find the character that appears most often; return a 2-char string
+    //       holding { that char, its count as a digit character }
+    return NULL;
 }
+
+/* ================= done for you ================= */
 char *reverse(char *word)
 {
     int length = strlen(word);
     int middle = length / 2;
-    char temp;
-
     for (int i = 0; i < middle; i++)
     {
-        temp = word[i];
-        word[i] = word[length - 1 -i];
+        char temp = word[i];
+        word[i] = word[length - 1 - i];
         word[length - 1 - i] = temp;
     }
     return word;
 }
-void display(char a[])
-{
-    printf("%s\n", a);
-}
-void display1(int num)
-{
-    printf("The word 'o' occured %d in the word automobile\n", num);
-}
-void display2(char a[])
-{
-    printf("%c", a[0]);
-    printf("%c\n", a[1]);
-}
-void display3(char *a)
-{
-    printf("%s", a);
-}
+void display(char a[])  { printf("%s\n", a); }
+void display1(int num)  { printf("The letter 'o' occurred %d time(s) in the word\n", num); }
+void display2(char a[]) { printf("%c", a[0]); printf("%c\n", a[1]); }
+void display3(char *a)  { printf("%s", a); }

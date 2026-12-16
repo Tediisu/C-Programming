@@ -1,8 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-#include <conio.h>
-
+/*
+    Median of Two Arrays
+    Merge the two arrays, sort the result, then return the median.
+    The MERGE step is done for you -- do the sorting and the median calculation.
+*/
 double findMedianSortedArrays(int [], int, int [], int);
 
 int main()
@@ -18,51 +20,21 @@ int main()
 }
 double findMedianSortedArrays(int A[], int s1, int B[], int s2)
 {
-    int i, j;
     int total = s1 + s2;
-    double median;
     int count = 0;
-    int *sortedArr = malloc(sizeof(int) * total);
+    int *merged = malloc(sizeof(int) * total);
 
-    // memcpy(sortedArr, A, sizeof(int) * s1);
-    // memcpy(sortedArr + s1, B, sizeof(int) * s2);
+    // ---- merge step (done for you) ----
+    for (int i = 0; i < s1; i++) merged[count++] = A[i];
+    for (int i = 0; i < s2; i++) merged[count++] = B[i];
 
-    for (i = 0; i < s1; i++)
-    {
-        sortedArr[count++] = A[i];
-    }
-    for (i = 0; i < s2; i++)
-    {
-        sortedArr[count++] = B[i];
-    }
+    // TODO: sort 'merged' in ascending order (bubble or selection sort is fine)
 
-    for (i = 0; i < total; i++)
-    {
-        for (j = i + 1; j < total; j++)
-        {
-            if (sortedArr[i] > sortedArr[j])
-            {
-                int swap = sortedArr[i];
-                sortedArr[i] = sortedArr[j];
-                sortedArr[j] = swap; 
-            }
-        }
-    }
+    // TODO: compute the median --
+    //   even total -> average of the two middle values
+    //   odd  total -> the single middle value
+    double median = 0.0;   // replace with the real median
 
-    if (total % 2 == 0)
-    {
-        int mid1 = total / 2 - 1;
-        int mid2 = total / 2;
-
-        median = (sortedArr[mid1] + sortedArr[mid2]) / 2.0;
-    }
-    else
-    {
-        int mid = total / 2;
-        median = sortedArr[mid];
-    }
-
-
-    free(sortedArr);
+    free(merged);
     return median;
 }

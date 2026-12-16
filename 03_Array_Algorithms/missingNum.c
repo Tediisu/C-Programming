@@ -1,5 +1,9 @@
 #include <stdio.h>
-
+/*
+    Missing Number
+    The array is meant to hold 1..n in order; find the first missing number.
+    display() is done for you -- implement theMissing().
+*/
 int theMissing(int *a, int size);
 void display(int num);
 
@@ -11,13 +15,10 @@ int main()
     scanf("%d", &num);
 
     int arr[num];
-    int count = 1;
-
     for (int i = 0; i < num; i++)
     {
-        printf("Enter the element %d: ", count);
+        printf("Enter the element %d: ", i + 1);
         scanf("%d", &arr[i]);
-        count++;
     }
 
     int thisNum = theMissing(arr, num);
@@ -27,20 +28,11 @@ int main()
 }
 int theMissing(int *a, int size)
 {
-    int miss = 0;
-
-    for (int i = 0; i < size; i++)
-    {
-        if (i != a[i] - 1)
-        {
-            miss = i + 1;
-            break;
-        }
-    }
-    
-    if (miss == 0) miss += 1;
-    return miss;
+    // TODO: return the first position i+1 where a[i] is not equal to (i + 1)
+    //       (if nothing is missing, returning size + 1 is reasonable)
 }
+
+/* already done for you */
 void display(int num)
 {
     printf("The missing number %d", num);

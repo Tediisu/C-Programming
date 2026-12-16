@@ -1,5 +1,9 @@
 #include <stdio.h>
-
+/*
+    Fraction Calculator
+    gcf(), lcm(), simplify() and display() are done. Implement the four arithmetic
+    operations. Each should return its result simplified (call simplify()).
+*/
 typedef struct {
     int num; // Numerator
     int den; // Denominator
@@ -45,46 +49,34 @@ int main() {
     return 0;
 }
 
+/* ===================== YOUR TURN ===================== */
 Fraction add(Fraction a, Fraction b) {
-    Fraction result;
-    result.num = a.num * b.den + b.num * a.den;
-    result.den = a.den * b.den;
-    return simplify(result);
+    // TODO: a/b + c/d = (a*d + c*b) / (b*d); return simplify(result)
 }
-
 Fraction subtract(Fraction a, Fraction b) {
-    Fraction result;
-    result.num = a.num * b.den - b.num * a.den;
-    result.den = a.den * b.den;
-    return simplify(result);
+    // TODO: a/b - c/d = (a*d - c*b) / (b*d); return simplify(result)
 }
-
 Fraction multiply(Fraction a, Fraction b) {
-    Fraction result = {a.num * b.num, a.den * b.den};
-    return simplify(result);
+    // TODO: (a*c) / (b*d); return simplify(result)
 }
-
 Fraction divide(Fraction a, Fraction b) {
-    Fraction result = {a.num * b.den, a.den * b.num};
-    return simplify(result);
+    // TODO: (a*d) / (b*c); return simplify(result)
 }
 
+/* ================= done for you ================= */
 Fraction simplify(Fraction a) {
     int common = gcf(a.num, a.den);
     a.num /= common;
     a.den /= common;
     return a;
 }
-
 int gcf(int a, int b) {
     if (b == 0) return a;
     return gcf(b, a % b);
 }
-
 int lcm(int a, int b) {
     return a * b / gcf(a, b);
 }
-
 void display(Fraction a) {
     printf("%d/%d\n", a.num, a.den);
 }

@@ -1,7 +1,11 @@
 #include <stdio.h>
 #include <string.h>
 #define MAX 10
-
+/*
+    Array operations + insertions.
+    All the even/odd calculations and the display helpers are done.
+    Implement the three insert operations (mind the MAX capacity).
+*/
 int sumEven(int [], int);
 int sumOdd(int [], int);
 float avgEven(int [], int);
@@ -19,10 +23,9 @@ int main()
     int arr[MAX] = {1, 2, 3, 4, 5};
     int size = 5;
 
-    //=====Before Manipualting=====//
     displayCalcs(arr, size);
     display(arr, size);
-    //=====After Manipulating=====//
+
     printf("\n\n");
     insertFirst(arr, &size, 100);
     insertSorted(arr, &size, 50);
@@ -31,144 +34,58 @@ int main()
     displayCalcs(arr, size);
     display(arr, size);
 
-
     return 0;
 }
-int sumEven(int A[], int size)
-{   
-    int sumEven = 0;
-    int i;
 
-    for (i = 0; i < size; i++)
-    {
-        if (A[i] % 2 == 0)
-        {
-            sumEven += A[i];
-        }
-    }
-
-    return sumEven;
-}
-int sumOdd(int A[], int size)
-{
-    int sumOdd = 0;
-    int i;
-
-    for (i = 0; i < size; i++)
-    {
-        if (A[i] % 2 != 0)
-        {
-            sumOdd += A[i];
-        }
-    }
-
-    return sumOdd;
-}
-float avgEven(int A[], int size)
-{
-    int sum = 0;
-    int count = 0;
-    int i;
-
-    for (i = 0; i < size; i++)
-    {
-        if (A[i] % 2 == 0)
-        {
-            sum += A[i];
-            count++;
-        }
-    }
-
-    return (count > 0) ?  ((float)sum / (float)count) : 0.0;
-}
-float avgOdd(int A[], int size)
-{
-    int sum = 0;
-    int count = 0;
-    int i;
-
-    for (i = 0; i < size; i++)
-    {
-        if (A[i] % 2 != 0)
-        {
-            sum += A[i];
-            count++;
-        }
-    }
-
-    return (count > 0) ? ((float)sum / (float)count) : 0.0;
-}
-int countEven(int A[], int size)
-{
-    int count = 0;
-    int i;
-
-    for (i = 0; i < size; i++)
-    {
-        if (A[i] % 2 == 0)
-        {
-            count++;
-        }
-    }
-
-    return count;
-}
-int countOdd(int A[], int size)
-{
-    int count = 0;
-    int i;
-
-    for (i = 0; i < size; i++)
-    {
-        if (A[i] % 2 != 0)
-        {
-            count++;
-        }
-    }
-
-    return count;
-}
+/* ===================== YOUR TURN ===================== */
 void insertFirst(int A[], int *size, int num)
 {
-    if (*size < MAX)
-    {
-        memcpy(A + 1, A + 0, sizeof(int) * (*size)); //dest, src, size
-        A[0] = num;
-        (*size)++;
-    }
+    // TODO: shift everything right by one (memmove), put num at index 0, (*size)++
 }
 void insertSorted(int A[], int *size, int num)
-{   
-    int i;
-
-    if (*size < MAX)
-    {
-        // for (i = 0; i < *size; i++)
-        // {
-        //     if (num < A[i]) //50 < 100
-        //     {
-        //         memcpy(A + i + 1, A + i, sizeof(int) *( *size - i)); //{100, 1, 2,3 ,4 ,5, 128} -> {0, 100, 1, 2, 3, 4, 5, 128}
-        //         A[i] = num;
-        //         (*size)++;
-
-        //         return;
-        //     }
-        // }
-        // 
-        // A[(*size)++] = num;
-
-        for (i = 0; i < *size && num > A[i]; i++){}
-        memcpy(A + i + 1, A + i, sizeof(int) * (*size - i));
-        A[i] = num;
-        (*size)++;
-    }
+{
+    // TODO: find the first position where num keeps ascending order,
+    //       shift the rest right, insert num, (*size)++
 }
 void insertLast(int A[], int *size, int num)
 {
-    if (*size < MAX)
-    {
-        A[(*size)++] = num;
-    }
+    // TODO: put num at A[*size], then (*size)++
+}
+
+/* ================= done for you ================= */
+int sumEven(int A[], int size)
+{
+    int s = 0;
+    for (int i = 0; i < size; i++) if (A[i] % 2 == 0) s += A[i];
+    return s;
+}
+int sumOdd(int A[], int size)
+{
+    int s = 0;
+    for (int i = 0; i < size; i++) if (A[i] % 2 != 0) s += A[i];
+    return s;
+}
+int countEven(int A[], int size)
+{
+    int c = 0;
+    for (int i = 0; i < size; i++) if (A[i] % 2 == 0) c++;
+    return c;
+}
+int countOdd(int A[], int size)
+{
+    int c = 0;
+    for (int i = 0; i < size; i++) if (A[i] % 2 != 0) c++;
+    return c;
+}
+float avgEven(int A[], int size)
+{
+    int c = countEven(A, size);
+    return (c > 0) ? ((float)sumEven(A, size) / c) : 0.0f;
+}
+float avgOdd(int A[], int size)
+{
+    int c = countOdd(A, size);
+    return (c > 0) ? ((float)sumOdd(A, size) / c) : 0.0f;
 }
 void displayCalcs(int A[], int size)
 {
@@ -181,10 +98,8 @@ void displayCalcs(int A[], int size)
 }
 void display(int A[], int size)
 {
-    int i;
-
     printf("Array List: {");
-    for (i = 0; i < size; i++)
+    for (int i = 0; i < size; i++)
     {
         printf("%d", A[i]);
         if (i < size - 1) printf(", ");

@@ -1,8 +1,8 @@
 #include <stdio.h>
 /*
     Maximum of Two Numbers
-    Write a function that takes two integers, a and b, as input and returns the
-    greater number using a ternary operator.
+    Take two integers, a and b, as input and output the greater number using a
+    ternary operator.
 */
 int main(void)
 {
@@ -13,10 +13,8 @@ int main(void)
     printf("Enter number 2: ");
     scanf("%d", &b);
 
-    int result;
-    result = (a > b) ? a : b;
-
-    printf("The maximum of two numbers is: %d", result);
+    // TODO: use a ternary operator to find the maximum of a and b
+    // TODO: print the result
 
     return 0;
 }

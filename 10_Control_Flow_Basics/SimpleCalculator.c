@@ -1,4 +1,9 @@
 #include <stdio.h>
+/*
+    Simple Calculator
+    Read two numbers and an operator (+, -, *, /), then print the result.
+    Use a switch statement on the operator. The input is done for you.
+*/
 void main()
 {
     int num1, num2;
@@ -11,26 +16,6 @@ void main()
     printf("Enter second number: ");
     scanf("%d", &num2);
 
-    switch(op){
-        case '+':
-            printf("The Sum of both numbers: %d", num1 + num2);
-            break;
-        case '-':
-            printf("The Difference of both numbers: %d", num1 - num2);
-            break;
-        case '*':
-            printf("The Product of both numbers: %d", num1 * num2);
-            break;
-        case 'x':
-            printf("The Product of both numbers: %d", num1 * num2);
-            break;
-        case '/':
-            printf("The Quotient of both numbers: %d", num1 / num2);
-            break;
-
-    }
-
-
-
-
+    // TODO: switch on 'op' and print the sum / difference / product / quotient
+    //       (one case each for '+', '-', '*', '/')
 }

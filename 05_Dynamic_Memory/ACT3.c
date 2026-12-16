@@ -1,7 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #define MAX 10
-
+/*
+    Factors, Powers of Two, and Even Sum (all on a -1 sentinel list).
+    sumOf() and the display helpers are done. Implement getFactor() and powerOf().
+*/
 int *getFactor(int list[], int n);
 int *powerOf(int a[]);
 int sumOf(int a[]);
@@ -12,72 +15,41 @@ int main()
 {
     int list[] = {1, 2, 3, 4, 5, 6, -1};
     int value = 2;
-    
+
     int *listFactor = getFactor(list, value);
     display(listFactor);
     int *thePowerof = powerOf(listFactor);
     display(thePowerof);
     int sumEven = sumOf(listFactor);
     displaySum(sumEven);
-    
+
     return 0;
 }
 int *getFactor(int list[], int n)
 {
-    int *numFact = (int *) malloc(MAX * sizeof(int));
-    if(numFact != NULL){
-        int index = 0;
-        for(int i = 0; list[i] != -1; i++){
-            if(list[i] % n == 0){
-                numFact[index] = list[i];
-                index++;
-            }
-        }
-        numFact[index] = -1;
-        return numFact;
-    } else{
-        return NULL;
-    }
-    return 0;
+    // TODO: malloc an array; copy every value of 'list' (read until -1) that is
+    //       divisible by n; end the new array with a -1 sentinel; return it
+    return NULL;
 }
 int *powerOf(int a[])
 {
-    int length = 0;
-    for(int i = 0; a[i] != -1; ++i){
-        length++;
-    }
-    int *powerNum = (int *) malloc (MAX * (sizeof(int)));
-    int index = 0;
-    for(int i = 0; i < length; ++i){
-        int num = a[i];
-        if(num > 0 && (num & (num - 1)) == 0){
-                powerNum[index] = num; 
-                index++;
-            }
-        powerNum[index] = -1;
-        return powerNum;
-    }
+    // TODO: malloc an array; copy every value of 'a' that is a power of two
+    //       (hint: num > 0 && (num & (num - 1)) == 0); end with -1; return it
     return NULL;
 }
+
+/* ================= done for you ================= */
 int sumOf(int a[])
 {
-    int length = 0;
-    for(int i = 0; a[i] != -1; ++i){
-        length++;
-    }
     int sum = 0;
-    for(int i = 0; i < length; ++i){
-        if(a[i] % 2 == 0){
-            sum += a[i];
-        }
-    }
+    for (int i = 0; a[i] != -1; ++i)
+        if (a[i] % 2 == 0) sum += a[i];
     return sum;
 }
 void display(int a[])
 {
-    for(int i = 0; a[i] != -1; i++){
+    for (int i = 0; a[i] != -1; i++)
         printf("%d ", a[i]);
-    }
     printf("\n\n");
 }
 void displaySum(int n)

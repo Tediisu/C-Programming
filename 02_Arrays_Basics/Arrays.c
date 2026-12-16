@@ -1,16 +1,23 @@
 #include <stdio.h>
-void main()
+/*
+    Last Element
+    Read an array size and the elements, then print the LAST element of the array.
+    (Here you declare the array yourself.)
+*/
+int main(void)
 {
     int size;
 
     printf("Enter array size: ");
     scanf("%d", &size);
 
-    int arr[size];
-    printf("Enter elements of the array:\n");
-    for(int i = 0; i < size; i++){
-        scanf("%d", &arr[i]);
-    }
+    // TODO: declare a variable-length array of 'size' ints
+    // int arr[...];
 
-    printf("%d", arr[size - 1]);
+    printf("Enter elements of the array:\n");
+    // TODO: read 'size' elements into your array with a loop
+
+    // TODO: print the last element of the array
+
+    return 0;
 }

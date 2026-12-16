@@ -1,7 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #define MAX 20
-
+/*
+    Average of Evens, Composite Numbers, and Doubled Values.
+    doubleVal() and the display helpers are done. Implement getAvgSumEven() and
+    compNum() (a composite number has MORE than two divisors).
+*/
 int getAvgSumEven(int a[], int size);
 int *compNum(int a[], int size);
 int *doubleVal(int a[], int size);
@@ -20,72 +24,37 @@ int main()
     display1(comp);
     display1(doublelist);
 
-
     return 0;
 }
 int getAvgSumEven(int a[], int size)
 {
-    int sum = 0;
-    int count = 0;
-    for (int i = 0; i < size; ++i)
-    {
-        if (a[i] % 2 == 0)
-        {
-            sum += a[i];
-            count++;
-        }
-    }
-
-    int avg = sum / count;
-    return avg;
+    // TODO: return the average of the even numbers (sum of evens / count of evens)
+    return 0;
 }
 int *compNum(int a[], int size)
 {
-    int index = 0;
-    int *numberof_Comp = (int *) malloc((MAX * (sizeof(int))) + 1);\
-
-    for (int i = 0; i < size; ++i)
-    {
-        int count = 0;
-        for (int j = 1; j <= a[i]; ++j)
-        {
-            if (a[i] % j == 0)
-            {
-                count++;
-                if(count > 2)
-                {
-                    numberof_Comp[index] = a[i];
-                    index++;
-                    break;
-                }
-            }
-        }
-    }
-    numberof_Comp[index] = -1;
-    return numberof_Comp;
+    // TODO: malloc an array; copy every COMPOSITE number (more than 2 divisors);
+    //       end with a -1 sentinel; return it
+    return NULL;
 }
+
+/* ================= done for you ================= */
 int *doubleVal(int a[], int size)
 {
+    int *doubleNum = malloc(sizeof(int) * (size + 1));
     int index = 0;
-    int *doubleNum = (int *) malloc((MAX *(sizeof(int))) +1);
-
     for (int i = 0; i < size; ++i)
-    {
         doubleNum[index++] = a[i] * 2;
-    }
     doubleNum[index] = -1;
     return doubleNum;
 }
 void display(int n)
 {
-    printf("%d", n);
-    printf("\n\n");
+    printf("%d\n\n", n);
 }
 void display1(int a[])
 {
-    for(int i = 0; a[i] != -1; i++)
-    {
+    for (int i = 0; a[i] != -1; i++)
         printf("%d ", a[i]);
-    }
     printf("\n\n");
 }

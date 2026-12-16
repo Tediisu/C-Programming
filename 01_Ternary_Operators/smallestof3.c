@@ -1,8 +1,8 @@
 #include <stdio.h>
 /*
     Smallest of Three Numbers
-    Write a program that takes three integers, a, b, and c, and determines the smallest 
-    of the three using nested ternary operator
+    Take three integers, a, b, and c, and determine the smallest of the three using a
+    nested ternary operator.
 */
 int main(void)
 {
@@ -15,10 +15,8 @@ int main(void)
     printf("Enter number for c: ");
     scanf("%d", &c);
 
-    int smallest = (a < b && a < c) ? a :
-                    (b < a && b < c) ? b: c;
-
-    printf("%d", smallest); 
+    // TODO: use a nested ternary operator to find the smallest of a, b, and c
+    // TODO: print the result
 
     return 0;
 }

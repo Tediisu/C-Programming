@@ -1,7 +1,7 @@
 #include <stdio.h>
 /*
     Even or Odd
-    Given an integer, use a ternary operator to print "Even" or "Odd"
+    Given an integer, use a ternary operator to print "Even" or "Odd".
 */
 int main(void)
 {
@@ -10,9 +10,8 @@ int main(void)
     printf("Enter number: ");
     scanf("%d", &a);
 
-    const char *result = (a % 2 == 0) ? "Even" : "Odd";
-       
-    printf("%s", result);
+    // TODO: use a ternary operator to decide "Even" or "Odd"
+    // TODO: print the result
 
     return 0;
 }

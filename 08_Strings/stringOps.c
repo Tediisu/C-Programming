@@ -4,7 +4,11 @@
 #include <ctype.h>
 #include <conio.h>
 #define MAXINPUT 64
-
+/*
+    Count Letters
+    Read a line of text and print how many alphabetic characters it contains.
+    main() and pause() are done -- implement countChar().
+*/
 int countChar(char *);
 void pause(void);
 
@@ -14,24 +18,19 @@ int main()
 
     printf("Enter a string: ");
     fgets(str, MAXINPUT, stdin);
-    
+
     int numOfLetters = countChar(str);
     printf("%d", numOfLetters);
 
-    return 0; 
-}   
+    return 0;
+}
 int countChar(char *S)
 {
-    int i;
-    int count = 0;
-
-    for (i = 0; i < MAXINPUT; i++)
-    {
-        if (isalpha(S[i])) count++;
-    }
-
-    return count;
+    // TODO: return how many characters of S are letters (hint: isalpha)
+    return 0;
 }
+
+/* done for you */
 void pause(void)
 {
     printf("\n\nPress any key to continue...");

@@ -1,6 +1,9 @@
-//Find the minimum number in an array
 #include <stdio.h>
-
+/*
+    Minimum in an Array
+    Find and print the smallest value in the array.
+    HINT: initialize your running minimum to the FIRST element, not to 0.
+*/
 void find_Minimum(int num[], int len);
 
 int main()
@@ -14,11 +17,6 @@ int main()
 }
 void find_Minimum(int num[], int len)
 {
-    int min;
-    for(int i = 0; i < len; ++i)
-    {
-        if(num[i] < min) min = num[i];
-        printf("Number Check: %d\n", num[i]);
-    }
-    printf("The minimum number: %d", min);
+    // TODO: scan the array for the smallest value
+    // TODO: print "The minimum number: <min>"
 }

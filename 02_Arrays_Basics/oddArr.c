@@ -1,6 +1,9 @@
 #include <stdio.h>
-
-int main()
+/*
+    Sum of Odd Values
+    Read an array, print its elements, and print the sum of all ODD numbers.
+*/
+int main(void)
 {
     int num;
 
@@ -8,26 +11,20 @@ int main()
     scanf("%d", &num);
 
     int arr[num];
-    int count = 1;
-
     for (int i = 0; i < num; i++)
     {
-        printf("Enter the element %d: ", count);
+        printf("Enter the element %d: ", i + 1);
         scanf("%d", &arr[i]);
-        count++;
     }
 
     int numOdd = 0;
 
-    printf("\nThe elements: {"); 
-    for (int i = 0; i < num; i++) // 4
-    {
-        printf("%d", arr[i]); // 4 = 5
-        if (i < num - 1) printf(", "); // 4 < 5: true 
-        if (arr[i] % 2 != 0) numOdd += arr[i];
-    }
+    printf("\nThe elements: {");
+    // TODO: in ONE loop, print each element separated by ", " AND
+    //       add every ODD value into numOdd
     printf("}\n");
-    printf("The sum of all odd numbers: %d.", numOdd); 
+
+    printf("The sum of all odd numbers: %d.", numOdd);
 
     return 0;
 }

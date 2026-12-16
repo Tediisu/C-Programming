@@ -1,6 +1,9 @@
 #include <stdio.h>
-
-int main()
+/*
+    Average of Even Values
+    Read an array, print its elements, then print the average of the EVEN numbers.
+*/
+int main(void)
 {
     int num;
 
@@ -8,29 +11,23 @@ int main()
     scanf("%d", &num);
 
     int arr[num];
-
     for (int i = 0; i < num; i++)
     {
         printf("Enter the element: ");
         scanf("%d", &arr[i]);
     }
 
-    int sumEv = 0;
-    int count = 0;
-
     printf("The elements: {");
     for (int i = 0; i < num; i++)
     {
         printf("%d", arr[i]);
         if (i < num - 1) printf(", ");
-        if (arr[i] % 2 == 0) sumEv = arr[i];
-        count++;
     }
     printf("}\n");
 
-    float avg = (float) sumEv / (float) count;
-    printf("The average of sum: %.2f", avg);
-
+    // TODO: add up the EVEN numbers and count them
+    // TODO: compute their average and print it with "%.2f"
+    //       (remember to cast to float so you don't do integer division)
 
     return 0;
 }

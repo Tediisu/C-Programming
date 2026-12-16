@@ -1,21 +1,24 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-
-//user defined data types
+/*
+    Student allowance / ISMIS grade records.
+    calcIsmisGrade(), displayStudents() and displayNames() are done.
+    Implement removeFailedStudents() (remove students whose ismisGrade < 3.0 and
+    return the list of their names, ended by a name whose fName is "XXX").
+    getRichStuds() is a BONUS (not called by main).
+*/
 typedef char String[30];
 typedef struct{
     String fName;
     char mi;
     String lName;
 }name;
-
 typedef struct{
     float midtermGrade;
     float finalGrade;
     float ismisGrade;
 }grades;
-
 typedef struct{
     String idNumber;
     name studName;
@@ -24,100 +27,11 @@ typedef struct{
     float allowancePerWeek;
 }studRec;
 
-studRec* getRichStuds(studRec S[], int size, float threshold)
-{
-    int i, richCtr;
-    studRec temp[size];
-    studRec* richStuds;
-    
-    for(i = richCtr= 0; i < size; i++){
-        if(S[i].allowancePerWeek >= threshold){
-            temp[richCtr] = S[i];
-            richCtr++;
-        }
-    }
-    
-    richStuds = malloc(sizeof(studRec) * (richCtr + 1));
-    if(richStuds != NULL){
-        memcpy(richStuds, temp, sizeof(studRec) * richCtr);
-        richStuds[richCtr].allowancePerWeek = -1;
-    }
-    
-    return richStuds;
-}
-
-/*
-    Write the code for the function calcIsmisGrade. The function will go through each record in S, and update their ismisGrade
-    to be their correct value, by getting the sum of 40% of the midtermGrade and 60% of the finalGrade.
-
-*/
-void calcIsmisGrade(studRec S[], int size)
-{
-    int i;
-    for (i = 0; i < size; i++)
-    {
-        S[i].studGrades.ismisGrade = (S[i].studGrades.midtermGrade * .40) + (S[i].studGrades.finalGrade * .60);
-    }
-}
-
-/*
-    Write the code for the function removeFailedStudents. The function will go through each record in S, and check if their
-    ismisGrade is that of a passing grade (a passing grade is any grade 3.0 or above). Delete all the students who failed,
-    and return an array of names of the failed students. Let the last record of the array of names contain a fName of "XXX"
-    to represent the end of the list.
-*/
-name* removeFailedStudents(studRec S[], int* size)
-{   
-    name *newA = malloc(sizeof(name) * sizeof(*size + 1));
-    int index = 0;
-
-    int i, j;
-    for (i = 0; i < *size; i++)
-    {
-        if (S[i].studGrades.ismisGrade < 3.0)
-        {
-            newA[index++] = S[i].studName;
-            
-            for (j = i; j < *size; j++)
-            {
-                S[j] = S[j + 1];
-            }
-            (*size)--;
-            i--;
-        }
-    }
-    
-    strcpy(S[*size].studName.fName, "XXX");
-    strcpy(newA[index].fName, "XXX");
-
-    return newA;
-}
-
-/*
-    Write the code for the function displayStudents. Partial code is provided.
-*/
-void displayStudents(studRec S[], int size)
-{
-    int i;
-    for(i = 0; i < size; i++){
-        printf("ID: %s\t| Student: %s %c. %s\t| Grades: %.2f\n", S[i].idNumber, S[i].studName.fName, 
-            S[i].studName.mi, S[i].studName.lName, S[i].studGrades.ismisGrade);
-    }
-    printf("\n\n");
-}
-
-/*
-    Write the code for the function displayFailedNames(). Partial code is provided.
-*/
-void displayNames(name N[])
-{
-    int i;
-    for(i = 0; strcmp(N[i].fName, "XXX") != 0; i++){
-        printf("Student: %s %c. %s\n", N[i].fName, N[i].mi, N[i].lName);
-    }
-}
-
-
+studRec* getRichStuds(studRec S[], int size, float threshold);
+void calcIsmisGrade(studRec S[], int size);
+name* removeFailedStudents(studRec S[], int* size);
+void displayStudents(studRec S[], int size);
+void displayNames(name N[]);
 
 int main(void)
 {
@@ -143,15 +57,48 @@ int main(void)
         {"23104087", {"WARREN", 'V', "RUFILA"}, 'M', {1.7, 2.5, 0.0}, 4800.0},
         {"23101206", {"KEANNE", 'C', "SOCO"}, 'F', {2.0, 2.5, 0.0}, 5300.0}
     };
-    int studSize = sizeof(students)/sizeof(studRec);   
-    // studRec* richest = getRichStuds(students, studSize, 7500);
+    int studSize = sizeof(students)/sizeof(studRec);
+
     calcIsmisGrade(students, studSize);
     displayStudents(students, studSize);
 
     name *failedStuds = removeFailedStudents(students, &studSize);
     displayStudents(students, studSize);
     displayNames(failedStuds);
-    
-    
+
     return 0;
+}
+
+/* ===================== YOUR TURN ===================== */
+studRec* getRichStuds(studRec S[], int size, float threshold)
+{
+    // BONUS: return a malloc'd array of students whose allowancePerWeek >= threshold,
+    //        ended by a record whose allowancePerWeek == -1
+    return NULL;
+}
+name* removeFailedStudents(studRec S[], int* size)
+{
+    // TODO: remove every student whose ismisGrade < 3.0 (shift the rest down and
+    //       shrink *size). Collect the removed students' names into a malloc'd array,
+    //       end that array with a name whose fName is "XXX", and return it.
+    return NULL;
+}
+
+/* ================= done for you ================= */
+void calcIsmisGrade(studRec S[], int size)
+{
+    for (int i = 0; i < size; i++)
+        S[i].studGrades.ismisGrade = (S[i].studGrades.midtermGrade * .40) + (S[i].studGrades.finalGrade * .60);
+}
+void displayStudents(studRec S[], int size)
+{
+    for (int i = 0; i < size; i++)
+        printf("ID: %s\t| Student: %s %c. %s\t| Grades: %.2f\n", S[i].idNumber, S[i].studName.fName,
+            S[i].studName.mi, S[i].studName.lName, S[i].studGrades.ismisGrade);
+    printf("\n\n");
+}
+void displayNames(name N[])
+{
+    for (int i = 0; strcmp(N[i].fName, "XXX") != 0; i++)
+        printf("Student: %s %c. %s\n", N[i].fName, N[i].mi, N[i].lName);
 }

@@ -1,5 +1,8 @@
 #include <stdio.h>
-
+/*
+    Sum of Even
+    getNumbers() (the input loop) is done. Write getEven().
+*/
 void getNumbers(int [], int);
 int getEven(int [], int);
 
@@ -20,27 +23,14 @@ int main()
     return 0;
 }
 
+/* already done for you */
 void getNumbers(int A[], int length)
 {
-    int i;
-
-    for (i = 0; i < length; i++)
-    {
+    for (int i = 0; i < length; i++)
         scanf("%d", &A[i]);
-    }
 }
+
 int getEven(int A[], int length)
 {
-    int sum = 0;
-    int i;
-
-    for (i = 0; i < length; i++)
-    {
-        if (A[i] % 2 == 0)
-        {
-            sum += A[i];
-        }
-    }
-
-    return sum;
+    // TODO: return the sum of the even numbers in A
 }

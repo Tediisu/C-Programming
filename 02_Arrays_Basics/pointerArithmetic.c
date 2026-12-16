@@ -1,8 +1,12 @@
 #include <stdio.h>
-
+/*
+    Pointer Arithmetic
+    Read an array and display it again, using pointer arithmetic (A + i) instead of
+    the [] index operator. The input loop already uses A + i -- match that style.
+*/
 int main()
 {
-    int i, l;
+    int l;
 
     printf("Enter the length of the array: ");
     scanf("%d", &l);
@@ -10,18 +14,11 @@ int main()
     int A[l];
 
     printf("Enter the values of the array:\n");
-    for (i = 0; i < l; i++)
-    {
+    for (int i = 0; i < l; i++)
         scanf("%d", A + i);
-    }
-
-    //dsiplay
 
     printf("Array Values: ");
-    for (i = 0; i < l; i++)
-    {
-        printf("%d ", *(A + i));
-    }
+    // TODO: print every value using *(A + i) in a loop
 
     return 0;
 }

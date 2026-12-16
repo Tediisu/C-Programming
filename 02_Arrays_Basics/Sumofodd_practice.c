@@ -1,5 +1,8 @@
 #include <stdio.h>
-
+/*
+    Sum of Odd (wire up main)
+    Both functions are complete. Finish main() by calling them.
+*/
 int getSum(int list[], int size);
 void display(int a);
 
@@ -26,22 +29,17 @@ void main()
     }
     printf("}\n");
 
-    int sumofOdd = getSum(arr, num);
-    display(sumofOdd);
+    // TODO: call getSum() to get the sum of odd numbers, then pass the result to display()
 }
 
+/* already done for you */
 int getSum(int list[], int size)
 {
     int sum = 0;
-
     for (int i = 0; i < size; i++)
-    {
         if (list[i] % 2 != 0) sum += list[i];
-    }
-
     return sum;
 }
-
 void display(int a)
 {
     printf("The sum of odd is %d.", a);

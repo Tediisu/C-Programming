@@ -1,5 +1,8 @@
 #include <stdio.h>
-
+/*
+    Average of Even (function version)
+    main() and the input are done. Fill in the body of getAvg().
+*/
 void getAvg(int a[], int size);
 
 void main()
@@ -26,25 +29,11 @@ void main()
     printf("}\n");
 
     getAvg(arr, num);
-
-} 
-
-void getAvg(int a[], int size)
-{   
-    int sum = 0;
-    int count = 0;
-    for (int i = 0; i < size; i++)
-    {
-        if (a[i] % 2 == 0)
-        {
-            sum += a[i];
-            count++;
-        } 
-    }
-    
-    float avg = (float) sum / (float) count;
-
-    printf("The sum of even %d\n", sum);
-    printf("The average of even is %.2f", avg);
 }
 
+void getAvg(int a[], int size)
+{
+    // TODO: add up the EVEN numbers and count how many there are
+    // TODO: compute the average as (float)sum / (float)count
+    // TODO: print "The sum of even %d\n" and "The average of even is %.2f"
+}
